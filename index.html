@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Companion - Your Personal AI Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* General Body and Typography */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #343a40;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: #212529;
+        }
+
+        p {
+            font-weight: 400;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: #fff;
+            text-align: center;
+            padding: 100px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(45deg, #6c5ce7, #00d2ff);
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
+        }
+
+        /* Features Section */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .features-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            position: relative;
+        }
+        
+        .features-box {
+            position: relative;
+            background-clip: padding-box;
+            border: solid 3px transparent;
+        }
+        
+        .features-box:before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -3px; /* border width */
+            border-radius: inherit; /* inherit from parent */
+            background: linear-gradient(135deg, #6c5ce7, #4834d4, #a29bfe, #00d2ff, #2976c6);
+        }
+
+        .box-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .ai-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+        }
+
+        .box-header h3 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .features-list li i {
+            font-size: 1.5rem;
+            color: #6c5ce7;
+            margin-right: 20px;
+            flex-shrink: 0;
+            padding-top: 5px;
+        }
+
+        .feature-text h4 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .feature-text p {
+            margin: 5px 0 0;
+            color: #6c757d;
+        }
+
+        .box-footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .sign-in-button {
+            font-size: 1rem;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .sign-in-button:hover {
+            color: #4834d4;
+            text-decoration: underline;
+        }
+
+        /* Final CTA Section */
+        .cta-final-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: #fff;
+            width: 100%;
+            margin-top: 60px;
+        }
+
+        .cta-final-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-final-section p {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .cta-button.large {
+            font-size: 1.2rem;
+            padding: 18px 45px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-box {
+                padding: 20px;
+            }
+
+            .features-list li {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .features-list li i {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome to <span class="highlight">chalinudamsas.com</span></h1>
+            <p class="tagline">Don't warry we safe you in world-wide </p>
+            <a href="singup.html" class="cta-button">singup</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="features-section">
+            <h2 class="section-title">How Can I Assist You?</h2>
+            <div class="features-box">
+                <div class="box-header">
+                    
+                    <h3>I'm Knox Ai!,How can i assist you today.</h3>
+                </div>
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-search"></i>
+                        <div class="feature-text">
+                            <h4>Smart Search</h4>
+                            <p>Search meetings, chats, emails, and files instantly using keywords, attendees, or dates.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-file-alt"></i>
+                        <div class="feature-text">
+                            <h4>Intelligent Summarization</h4>
+                            <p>Summarize or get answers to questions about your digital content for quick insights.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="feature-text">
+                            <h4>Meeting Preparation</h4>
+                            <p>Prepare for upcoming meetings with relevant materials and context, so you're always ready.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-users"></i>
+                        <div class="feature-text">
+                            <h4>Network Insights</h4>
+                            <p>Find people based on relationships like team members, managers, and collaborators.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-user-circle"></i>
+                        <div class="feature-text">
+                            <h4>Profile Details</h4>
+                            <p>Retrieve someone's profile details such as their email, location, or job title with a single command.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-globe"></i>
+                        <div class="feature-text">
+                            <h4>Up-to-Date Information</h4>
+                            <p>Answer your questions using the most current information from web searches.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="box-footer">
+                    <a href="new login.html" class="sign-in-button">Sign in to use AI Companion!</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-final-section">
+            <h2>Ready to Simplify Your Work?</h2>
+            <p>Join thousands who are already working smarter, not harder.</p>
+            <a href="new login.html" class="cta-button large">Login</a>
+        </section>
+
+    </main>
+</body>
+</html>
